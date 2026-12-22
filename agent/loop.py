@@ -46,12 +46,28 @@ TOOL_SCHEMAS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_certificate",
+            "description": "Проверяет, положен ли сертификат по заказу, и выдан ли он уже.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "order_id": {"type": "string"},
+                    "email": {"type": "string"},
+                },
+                "required": ["order_id", "email"],
+            },
+        },
+    },
 ]
 
 TOOL_FUNCS = {
     "find_orders": T.find_orders,
     "get_order_status": T.get_order_status,
     "request_refund": T.request_refund,
+    "get_certificate": T.get_certificate,
 }
 
 

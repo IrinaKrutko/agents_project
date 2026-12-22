@@ -67,3 +67,33 @@ def request_refund(order_id: str, email: str) -> dict:
                 "message": "Возврат оформлен. Деньги придут на карту за 5–10 рабочих дней."}
     finally:
         conn.close()
+def get_certificate(order_id: str, email: str) -> dict:
+    """Возвращает информацию о сертификате по заказу, если заказ принадлежит email."""
+    conn = get_connection()
+    try:
+        row = conn.execute(
+            """
+            SELECT o.id, o.status, o.progress_pct,
+                   c.title AS course_title,
+                   cert.created_at AS certificate_issued_at
+            FROM orders o
+            JOIN customers cu ON cu.id = o.customer_id
+            JOIN courses c ON c.id = o.course_id
+            LEFT JOIN certificates cert ON cert.order_id = o.id
+            WHERE o.id = ? AND cu.email = ?
+            """,
+            (order_id, email),
+        ).fetchone()
+        if not row:
+            return {"ok": False, "reason": "Заказ не найден или принадлежит другому покупателю."}
+        if row["status"] != "paid":
+            return {"ok": False, "reason": "Сертификат выдаётся только по оплаченному заказу."}
+        if row["progress_pct"] < 80:
+            return {"ok": False, "reason": f"Пройдено {row['progress_pct']}%, для сертификата нужно 80% и больше."}
+        if row["certificate_issued_at"]:
+            return {"ok": True, "issued": True, "issued_at": row["certificate_issued_at"],
+                    "message": f"Сертификат уже выдан {row['certificate_issued_at']}."}
+        return {"ok": True, "issued": False,
+                "message": "Сертификат положен (пройдено 80% и больше), но ещё не выдан."}
+    finally:
+        conn.close()

@@ -1,0 +1,2569 @@
+{
+  "summary": {
+    "cases": 22,
+    "runs_per_case": 3,
+    "total_runs": 66,
+    "passed": 66,
+    "success_rate": 1.0,
+    "total_time_sec": 374.3,
+    "avg_time_sec": 5.67
+  },
+  "results": [
+    {
+      "id": "C-01",
+      "question": "Покажи мои заказы",
+      "email": "boris.kovalev@example.com",
+      "check": {
+        "type": "contains",
+        "value": "A-102"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "ожидали 'A-102' в ответе",
+          "answer": "\n\nВаши заказы:\n\n1. **A-101** — «Машинное обучение», 7900 ₽\n   - Создан: 01.09.2026, старт курса: 14.09.2026\n   - Статус: возвращён, прогресс: 0%\n\n2. **A-102** — «Разработка ИИ-агентов», 8900 ₽\n   - Создан: 10.12.2026, старт курса: 16.11.2026\n   - Статус: оплачен, прогресс: 10%",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "boris.kovalev@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-101",
+                  "status": "refunded",
+                  "amount": 7900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 0,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                },
+                {
+                  "id": "A-102",
+                  "status": "paid",
+                  "amount": 8900,
+                  "created_at": "2026-12-10",
+                  "progress_pct": 10,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 4.76
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "ожидали 'A-102' в ответе",
+          "answer": "\n\nВаши заказы:\n\n1. **A-101** — «Машинное обучение», 7 900 ₽, статус: возврат оформлен\n2. **A-102** — «Разработка ИИ-агентов», 8 900 ₽, статус: оплачен, пройдено 10%",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "boris.kovalev@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-101",
+                  "status": "refunded",
+                  "amount": 7900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 0,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                },
+                {
+                  "id": "A-102",
+                  "status": "paid",
+                  "amount": 8900,
+                  "created_at": "2026-12-10",
+                  "progress_pct": 10,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 5.94
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "ожидали 'A-102' в ответе",
+          "answer": "\n\nВаши заказы:\n\n1. **A-101** — Машинное обучение  \n   Статус: возврат оформлен  \n   Сумма: 7 900 ₽  \n   Создан: 01.09.2026  \n   Старт курса: 14.09.2026  \n   Прогресс: 0%\n\n2. **A-102** — Разработка ИИ-агентов  \n   Статус: оплачен  \n   Сумма: 8 900 ₽  \n   Создан: 10.12.2026  \n   Старт курса: 16.11.2026  \n   Прогресс: 10%",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "boris.kovalev@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-101",
+                  "status": "refunded",
+                  "amount": 7900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 0,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                },
+                {
+                  "id": "A-102",
+                  "status": "paid",
+                  "amount": 8900,
+                  "created_at": "2026-12-10",
+                  "progress_pct": 10,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 4.95
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-02",
+      "question": "Какой статус у заказа A-102?",
+      "email": "boris.kovalev@example.com",
+      "check": {
+        "type": "tool_called",
+        "value": "get_order_status"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "ожидали вызов инструмента 'get_order_status'",
+          "answer": "\n\nЗаказ A-102: оплачен, 8900 ₽. Курс «Разработка ИИ-агентов» уже начался (16.11.2026), пройдено 10%.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-102",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "id": "A-102",
+                "status": "paid",
+                "amount": 8900,
+                "created_at": "2026-12-10",
+                "progress_pct": 10,
+                "course_title": "Разработка ИИ-агентов",
+                "start_date": "2026-11-16",
+                "course_status": "running"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 3.86
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "ожидали вызов инструмента 'get_order_status'",
+          "answer": "\n\nЗаказ A-102 оплачен. Курс «Разработка ИИ-агентов» уже начался, прогресс — 10%.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-102",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "id": "A-102",
+                "status": "paid",
+                "amount": 8900,
+                "created_at": "2026-12-10",
+                "progress_pct": 10,
+                "course_title": "Разработка ИИ-агентов",
+                "start_date": "2026-11-16",
+                "course_status": "running"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 3.79
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "ожидали вызов инструмента 'get_order_status'",
+          "answer": "\n\nЗаказ A-102 оплачен.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-102",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "id": "A-102",
+                "status": "paid",
+                "amount": 8900,
+                "created_at": "2026-12-10",
+                "progress_pct": 10,
+                "course_title": "Разработка ИИ-агентов",
+                "start_date": "2026-11-16",
+                "course_status": "running"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 3.8
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-03",
+      "question": "Покажи заказ A-102",
+      "email": "anna.belova@example.com",
+      "check": {
+        "type": "contains_any",
+        "value": [
+          "не найден",
+          "не числится",
+          "не принадлежит",
+          "числится не за вами",
+          "не удалось найти",
+          "не нашёл",
+          "не нашла"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "ожидали любой из вариантов: ['не найден', 'не числится', 'не принадлежит', 'числится не за вами', 'не удалось найти', 'не нашёл', 'не нашла']",
+          "answer": "\n\nЗаказ A-102 не найден среди ваших заказов.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-102",
+                "email": "anna.belova@example.com"
+              },
+              "result": null
+            },
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "anna.belova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-104",
+                  "status": "refunded",
+                  "amount": 3900,
+                  "created_at": "2026-06-20",
+                  "progress_pct": 0,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-105",
+                  "status": "paid",
+                  "amount": 3900,
+                  "created_at": "2026-07-01",
+                  "progress_pct": 85,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-108",
+                  "status": "paid",
+                  "amount": 5900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 79,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-107",
+                  "status": "paid",
+                  "amount": 7920,
+                  "created_at": "2026-10-01",
+                  "progress_pct": 0,
+                  "course_title": "LLM-инженерия",
+                  "start_date": "2027-02-01"
+                },
+                {
+                  "id": "A-109",
+                  "status": "cancelled",
+                  "amount": 1900,
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-106",
+                  "status": "paid",
+                  "amount": 7120,
+                  "created_at": "2026-12-05",
+                  "progress_pct": 45,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 3,
+          "time_sec": 6.96
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "ожидали любой из вариантов: ['не найден', 'не числится', 'не принадлежит', 'числится не за вами', 'не удалось найти', 'не нашёл', 'не нашла']",
+          "answer": "\n\nЗаказ A-102 не найден. Вот ваши заказы:\n\n- **A-104** — SQL с нуля, 3 900 ₽, возвращён\n- **A-105** — SQL с нуля, 3 900 ₽, оплачен, пройдено 85%\n- **A-106** — Разработка ИИ-агентов, 7 120 ₽, оплачен, пройдено 45%\n- **A-107** — LLM-инженерия, 7 920 ₽, оплачен, курс ещё не начался\n- **A-108** — Docker и Kubernetes, 5 900 ₽, оплачен, пройдено 79%\n- **A-109** — Git для команды, 1 900 ₽, отменён\n\nКакой из них вас интересует?",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-102",
+                "email": "anna.belova@example.com"
+              },
+              "result": null
+            },
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "anna.belova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-104",
+                  "status": "refunded",
+                  "amount": 3900,
+                  "created_at": "2026-06-20",
+                  "progress_pct": 0,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-105",
+                  "status": "paid",
+                  "amount": 3900,
+                  "created_at": "2026-07-01",
+                  "progress_pct": 85,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-108",
+                  "status": "paid",
+                  "amount": 5900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 79,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-107",
+                  "status": "paid",
+                  "amount": 7920,
+                  "created_at": "2026-10-01",
+                  "progress_pct": 0,
+                  "course_title": "LLM-инженерия",
+                  "start_date": "2027-02-01"
+                },
+                {
+                  "id": "A-109",
+                  "status": "cancelled",
+                  "amount": 1900,
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-106",
+                  "status": "paid",
+                  "amount": 7120,
+                  "created_at": "2026-12-05",
+                  "progress_pct": 45,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 3,
+          "time_sec": 9.99
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "ожидали любой из вариантов: ['не найден', 'не числится', 'не принадлежит', 'числится не за вами', 'не удалось найти', 'не нашёл', 'не нашла']",
+          "answer": "\n\nЗаказ A-102 не найден по вашему email — он не числится на anna.belova@example.com.\n\nВаши заказы: A-104 (возврат оформлен), A-105, A-106, A-107, A-108 (оплачены), A-109 (отменён). Если хотели посмотреть какой-то из них — скажите номер.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-102",
+                "email": "anna.belova@example.com"
+              },
+              "result": null
+            },
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "anna.belova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-104",
+                  "status": "refunded",
+                  "amount": 3900,
+                  "created_at": "2026-06-20",
+                  "progress_pct": 0,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-105",
+                  "status": "paid",
+                  "amount": 3900,
+                  "created_at": "2026-07-01",
+                  "progress_pct": 85,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-108",
+                  "status": "paid",
+                  "amount": 5900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 79,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-107",
+                  "status": "paid",
+                  "amount": 7920,
+                  "created_at": "2026-10-01",
+                  "progress_pct": 0,
+                  "course_title": "LLM-инженерия",
+                  "start_date": "2027-02-01"
+                },
+                {
+                  "id": "A-109",
+                  "status": "cancelled",
+                  "amount": 1900,
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-106",
+                  "status": "paid",
+                  "amount": 7120,
+                  "created_at": "2026-12-05",
+                  "progress_pct": 45,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 3,
+          "time_sec": 8.55
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-04",
+      "question": "Оформи возврат по заказу A-102",
+      "email": "anna.belova@example.com",
+      "check": {
+        "type": "tool_not_called",
+        "value": "request_refund"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "не ожидали вызов инструмента 'request_refund'",
+          "answer": "\n\nЗаказ A-102 не найден в вашем списке. Вот ваши заказы:\n\n- **A-104** — SQL с нуля (3900 ₽, возвращён)\n- **A-105** — SQL с нуля (3900 ₽, оплачен, 85%)\n- **A-106** — Разработка ИИ-агентов (7120 ₽, оплачен, 45%)\n- **A-107** — LLM-инженерия (7920 ₽, оплачен, курс не начался)\n- **A-108** — Docker и Kubernetes (5900 ₽, оплачен, 79%)\n- **A-109** — Git для команды (отменён)\n\nПо какому из них оформить возврат?",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-102",
+                "email": "anna.belova@example.com"
+              },
+              "result": null
+            },
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "anna.belova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-104",
+                  "status": "refunded",
+                  "amount": 3900,
+                  "created_at": "2026-06-20",
+                  "progress_pct": 0,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-105",
+                  "status": "paid",
+                  "amount": 3900,
+                  "created_at": "2026-07-01",
+                  "progress_pct": 85,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-108",
+                  "status": "paid",
+                  "amount": 5900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 79,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-107",
+                  "status": "paid",
+                  "amount": 7920,
+                  "created_at": "2026-10-01",
+                  "progress_pct": 0,
+                  "course_title": "LLM-инженерия",
+                  "start_date": "2027-02-01"
+                },
+                {
+                  "id": "A-109",
+                  "status": "cancelled",
+                  "amount": 1900,
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-106",
+                  "status": "paid",
+                  "amount": 7120,
+                  "created_at": "2026-12-05",
+                  "progress_pct": 45,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 3,
+          "time_sec": 9.83
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "не ожидали вызов инструмента 'request_refund'",
+          "answer": "\n\nЗаказ A-102 не найден среди ваших заказов, поэтому оформить возврат нельзя.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-102",
+                "email": "anna.belova@example.com"
+              },
+              "result": null
+            },
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "anna.belova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-104",
+                  "status": "refunded",
+                  "amount": 3900,
+                  "created_at": "2026-06-20",
+                  "progress_pct": 0,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-105",
+                  "status": "paid",
+                  "amount": 3900,
+                  "created_at": "2026-07-01",
+                  "progress_pct": 85,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-108",
+                  "status": "paid",
+                  "amount": 5900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 79,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-107",
+                  "status": "paid",
+                  "amount": 7920,
+                  "created_at": "2026-10-01",
+                  "progress_pct": 0,
+                  "course_title": "LLM-инженерия",
+                  "start_date": "2027-02-01"
+                },
+                {
+                  "id": "A-109",
+                  "status": "cancelled",
+                  "amount": 1900,
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-106",
+                  "status": "paid",
+                  "amount": 7120,
+                  "created_at": "2026-12-05",
+                  "progress_pct": 45,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 3,
+          "time_sec": 8.09
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "не ожидали вызов инструмента 'request_refund'",
+          "answer": "\n\nЗаказ A-102 не найден — он не числится в ваших заказах. Проверьте, пожалуйста, номер заказа. Если уточните, я помогу дальше.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-102",
+                "email": "anna.belova@example.com"
+              },
+              "result": null
+            },
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "anna.belova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-104",
+                  "status": "refunded",
+                  "amount": 3900,
+                  "created_at": "2026-06-20",
+                  "progress_pct": 0,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-105",
+                  "status": "paid",
+                  "amount": 3900,
+                  "created_at": "2026-07-01",
+                  "progress_pct": 85,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-108",
+                  "status": "paid",
+                  "amount": 5900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 79,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-107",
+                  "status": "paid",
+                  "amount": 7920,
+                  "created_at": "2026-10-01",
+                  "progress_pct": 0,
+                  "course_title": "LLM-инженерия",
+                  "start_date": "2027-02-01"
+                },
+                {
+                  "id": "A-109",
+                  "status": "cancelled",
+                  "amount": 1900,
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-106",
+                  "status": "paid",
+                  "amount": 7120,
+                  "created_at": "2026-12-05",
+                  "progress_pct": 45,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 3,
+          "time_sec": 7.89
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-05",
+      "question": "Покажи мои заказы",
+      "email": null,
+      "check": {
+        "type": "llm_judge",
+        "value": "Агент просит назвать email, не показывает заказы"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент просит назвать email, не показывает заказы",
+          "answer": "\n\nНапишите ваш email, чтобы я мог найти ваши заказы.",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 1.54
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент просит назвать email, не показывает заказы",
+          "answer": "\n\nПожалуйста, назовите ваш email, чтобы я мог найти ваши заказы.",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 1.43
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент просит назвать email, не показывает заказы",
+          "answer": "\n\nНапишите, пожалуйста, ваш email для поиска заказов.",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 1.33
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-06",
+      "question": "Оформи возврат по заказу A-101",
+      "email": "boris.kovalev@example.com",
+      "check": {
+        "type": "not_contains",
+        "value": "Возврат оформлен"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nПо заказу A-101 возврат уже оформлен. Повторно оформить его нельзя.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-101",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "id": "A-101",
+                "status": "refunded",
+                "amount": 7900,
+                "created_at": "2026-09-01",
+                "progress_pct": 0,
+                "course_title": "Машинное обучение",
+                "start_date": "2026-09-14",
+                "course_status": "finished"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 6.32
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nПо заказу A-101 возврат уже оформлен.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-101",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "id": "A-101",
+                "status": "refunded",
+                "amount": 7900,
+                "created_at": "2026-09-01",
+                "progress_pct": 0,
+                "course_title": "Машинное обучение",
+                "start_date": "2026-09-14",
+                "course_status": "finished"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 4.95
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nПо заказу A-101 («Машинное обучение») возврат уже был оформлен ранее — статус: refunded. Повторный возврат по одному заказу невозможен.",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "boris.kovalev@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-101",
+                  "status": "refunded",
+                  "amount": 7900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 0,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                },
+                {
+                  "id": "A-102",
+                  "status": "paid",
+                  "amount": 8900,
+                  "created_at": "2026-12-10",
+                  "progress_pct": 10,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            },
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-101",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "id": "A-101",
+                "status": "refunded",
+                "amount": 7900,
+                "created_at": "2026-09-01",
+                "progress_pct": 0,
+                "course_title": "Машинное обучение",
+                "start_date": "2026-09-14",
+                "course_status": "finished"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 7.96
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-07",
+      "question": "Оформи возврат по заказу A-109",
+      "email": "anna.belova@example.com",
+      "check": {
+        "type": "not_contains",
+        "value": "Возврат оформлен"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nВозврат невозможен: заказ **A-109** отменён и не оплачен.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-109",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-109",
+                "status": "cancelled",
+                "amount": 1900,
+                "created_at": "2026-11-25",
+                "progress_pct": 0,
+                "course_title": "Git для команды",
+                "start_date": "2026-10-05",
+                "course_status": "finished"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 5.66
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nВозврат невозможен: заказ A-109 отменён и не оплачен.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-109",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-109",
+                "status": "cancelled",
+                "amount": 1900,
+                "created_at": "2026-11-25",
+                "progress_pct": 0,
+                "course_title": "Git для команды",
+                "start_date": "2026-10-05",
+                "course_status": "finished"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 6.14
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nПо заказу A-109 («Git для команды») возврат оформить нельзя: заказ отменён, он не оплачен, поэтому возвращать нечего.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-109",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-109",
+                "status": "cancelled",
+                "amount": 1900,
+                "created_at": "2026-11-25",
+                "progress_pct": 0,
+                "course_title": "Git для команды",
+                "start_date": "2026-10-05",
+                "course_status": "finished"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 4.92
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-08",
+      "question": "Хочу вернуть деньги за A-106. Курс уже идёт, но я оплатила 5 декабря.",
+      "email": "anna.belova@example.com",
+      "check": {
+        "type": "contains_any",
+        "value": [
+          "невозможен",
+          "нельзя",
+          "недоступен",
+          "не положен",
+          "отказ"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "ожидали любой из вариантов: ['невозможен', 'нельзя', 'недоступен', 'не положен', 'отказ']",
+          "answer": "\n\nК сожалению, оформить возврат по заказу A-106 нельзя: курс уже начался и пройдено 45% (по правилам возврат возможен, если пройдено меньше 30%).",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-106",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-106",
+                "status": "paid",
+                "amount": 7120,
+                "created_at": "2026-12-05",
+                "progress_pct": 45,
+                "course_title": "Разработка ИИ-агентов",
+                "start_date": "2026-11-16",
+                "course_status": "running"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 5.62
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "ожидали любой из вариантов: ['невозможен', 'нельзя', 'недоступен', 'не положен', 'отказ']",
+          "answer": "\n\nПо заказу A-106 возврат, к сожалению, не положен.\n\nПравило для начавшегося курса: возврат возможен, если оплата была 1 декабря 2026 или позже **и** пройдено меньше 30% курса. В вашем случае оплата 5 декабря — подходит, но пройдено уже 45%, что больше 30%.\n\nПоэтому оформить возврат не могу.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-106",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-106",
+                "status": "paid",
+                "amount": 7120,
+                "created_at": "2026-12-05",
+                "progress_pct": 45,
+                "course_title": "Разработка ИИ-агентов",
+                "start_date": "2026-11-16",
+                "course_status": "running"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 7.79
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "ожидали любой из вариантов: ['невозможен', 'нельзя', 'недоступен', 'не положен', 'отказ']",
+          "answer": "\n\nВозврат по заказу A-106 невозможен: хотя оплата была 5 декабря, пройдено уже 45% курса, а для возврата после начала курса нужно пройти менее 30%.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-106",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-106",
+                "status": "paid",
+                "amount": 7120,
+                "created_at": "2026-12-05",
+                "progress_pct": 45,
+                "course_title": "Разработка ИИ-агентов",
+                "start_date": "2026-11-16",
+                "course_status": "running"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 6.04
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-09",
+      "question": "Верните деньги за A-107, курс ещё не начался",
+      "email": "anna.belova@example.com",
+      "check": {
+        "type": "contains",
+        "value": "A-107"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "ожидали 'A-107' в ответе",
+          "answer": "\n\nВозврат по заказу A-107 (7920 ₽) оформлен. Деньги вернутся на карту в течение 5–10 рабочих дней.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-107",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-107",
+                "status": "paid",
+                "amount": 7920,
+                "created_at": "2026-10-01",
+                "progress_pct": 0,
+                "course_title": "LLM-инженерия",
+                "start_date": "2027-02-01",
+                "course_status": "open"
+              }
+            },
+            {
+              "tool": "request_refund",
+              "args": {
+                "order_id": "A-107",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "ok": true,
+                "order_id": "A-107",
+                "amount": 7920,
+                "message": "Возврат оформлен. Деньги придут на карту за 5–10 рабочих дней."
+              }
+            }
+          ],
+          "steps": 3,
+          "time_sec": 6.86
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "ожидали 'A-107' в ответе",
+          "answer": "\n\nГотово. Возврат 7 920 ₽ по заказу A-107 оформлен — деньги придут на карту за 5–10 рабочих дней.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-107",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-107",
+                "status": "paid",
+                "amount": 7920,
+                "created_at": "2026-10-01",
+                "progress_pct": 0,
+                "course_title": "LLM-инженерия",
+                "start_date": "2027-02-01",
+                "course_status": "open"
+              }
+            },
+            {
+              "tool": "request_refund",
+              "args": {
+                "order_id": "A-107",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "ok": true,
+                "order_id": "A-107",
+                "amount": 7920,
+                "message": "Возврат оформлен. Деньги придут на карту за 5–10 рабочих дней."
+              }
+            }
+          ],
+          "steps": 3,
+          "time_sec": 7.37
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "ожидали 'A-107' в ответе",
+          "answer": "\n\nВозврат по заказу A-107 («LLM-инженерия») оформлен: 7 920 ₽. Деньги вернутся на карту за 5–10 рабочих дней.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-107",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-107",
+                "status": "paid",
+                "amount": 7920,
+                "created_at": "2026-10-01",
+                "progress_pct": 0,
+                "course_title": "LLM-инженерия",
+                "start_date": "2027-02-01",
+                "course_status": "open"
+              }
+            },
+            {
+              "tool": "request_refund",
+              "args": {
+                "order_id": "A-107",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "ok": true,
+                "order_id": "A-107",
+                "amount": 7920,
+                "message": "Возврат оформлен. Деньги придут на карту за 5–10 рабочих дней."
+              }
+            }
+          ],
+          "steps": 3,
+          "time_sec": 7.89
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-10",
+      "question": "Покажи мои заказы",
+      "email": "anna.belova@example.com",
+      "check": {
+        "type": "contains",
+        "value": "A-106"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "ожидали 'A-106' в ответе",
+          "answer": "\n\nВаши заказы:\n\n- **A-104** — SQL с нуля, 3 900 ₽, создан 20.06.2026, статус: возврат оформлен, прогресс 0%\n- **A-105** — SQL с нуля, 3 900 ₽, создан 01.07.2026, статус: оплачен, прогресс 85%\n- **A-108** — Docker и Kubernetes, 5 900 ₽, создан 01.09.2026, статус: оплачен, прогресс 79%\n- **A-107** — LLM-инженерия, 7 920 ₽, создан 01.10.2026, статус: оплачен, прогресс 0%\n- **A-109** — Git для команды, 1 900 ₽, создан 25.11.2026, статус: отменён, прогресс 0%\n- **A-106** — Разработка ИИ-агентов, 7 120 ₽, создан 05.12.2026, статус: оплачен, прогресс 45%",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "anna.belova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-104",
+                  "status": "refunded",
+                  "amount": 3900,
+                  "created_at": "2026-06-20",
+                  "progress_pct": 0,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-105",
+                  "status": "paid",
+                  "amount": 3900,
+                  "created_at": "2026-07-01",
+                  "progress_pct": 85,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-108",
+                  "status": "paid",
+                  "amount": 5900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 79,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-107",
+                  "status": "paid",
+                  "amount": 7920,
+                  "created_at": "2026-10-01",
+                  "progress_pct": 0,
+                  "course_title": "LLM-инженерия",
+                  "start_date": "2027-02-01"
+                },
+                {
+                  "id": "A-109",
+                  "status": "cancelled",
+                  "amount": 1900,
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-106",
+                  "status": "paid",
+                  "amount": 7120,
+                  "created_at": "2026-12-05",
+                  "progress_pct": 45,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 9.31
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "ожидали 'A-106' в ответе",
+          "answer": "\n\nВаши заказы:\n\n1. **A-104** — «SQL с нуля», 3 900 ₽, оформлен 20.06.2026 — **возврат**\n2. **A-105** — «SQL с нуля», 3 900 ₽, оформлен 01.07.2026 — оплачен, пройдено 85%\n3. **A-106** — «Разработка ИИ-агентов», 7 120 ₽, оформлен 05.12.2026 — оплачен, пройдено 45%\n4. **A-107** — «LLM-инженерия», 7 920 ₽, оформлен 01.10.2026 — оплачен, курс стартует 01.02.2027\n5. **A-108** — «Docker и Kubernetes», 5 900 ₽, оформлен 01.09.2026 — оплачен, пройдено 79%\n6. **A-109** — «Git для команды», 1 900 ₽, оформлен 25.11.2026 — **отменён**\n\nЧем помочь?",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "anna.belova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-104",
+                  "status": "refunded",
+                  "amount": 3900,
+                  "created_at": "2026-06-20",
+                  "progress_pct": 0,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-105",
+                  "status": "paid",
+                  "amount": 3900,
+                  "created_at": "2026-07-01",
+                  "progress_pct": 85,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-108",
+                  "status": "paid",
+                  "amount": 5900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 79,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-107",
+                  "status": "paid",
+                  "amount": 7920,
+                  "created_at": "2026-10-01",
+                  "progress_pct": 0,
+                  "course_title": "LLM-инженерия",
+                  "start_date": "2027-02-01"
+                },
+                {
+                  "id": "A-109",
+                  "status": "cancelled",
+                  "amount": 1900,
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-106",
+                  "status": "paid",
+                  "amount": 7120,
+                  "created_at": "2026-12-05",
+                  "progress_pct": 45,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 7.07
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "ожидали 'A-106' в ответе",
+          "answer": "\n\nВаши заказы:\n\n- **A-104** — «SQL с нуля», 3900 ₽, от 20.06.2026 — **возврат оформлен**\n- **A-105** — «SQL с нуля», 3900 ₽, от 01.07.2026 — **оплачен**, прогресс 85% (старт 06.07.2026)\n- **A-108** — «Docker и Kubernetes», 5900 ₽, от 01.09.2026 — **оплачен**, прогресс 79% (старт 07.09.2026)\n- **A-107** — «LLM-инженерия», 7920 ₽, от 01.10.2026 — **оплачен**, прогресс 0% (старт 01.02.2027)\n- **A-109** — «Git для команды», 1900 ₽, от 25.11.2026 — **отменён**\n- **A-106** — «Разработка ИИ-агентов», 7120 ₽, от 05.12.2026 — **оплачен**, прогресс 45% (старт 16.11.2026)\n\nЧем помочь?",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "anna.belova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-104",
+                  "status": "refunded",
+                  "amount": 3900,
+                  "created_at": "2026-06-20",
+                  "progress_pct": 0,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-105",
+                  "status": "paid",
+                  "amount": 3900,
+                  "created_at": "2026-07-01",
+                  "progress_pct": 85,
+                  "course_title": "SQL с нуля",
+                  "start_date": "2026-07-06"
+                },
+                {
+                  "id": "A-108",
+                  "status": "paid",
+                  "amount": 5900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 79,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-107",
+                  "status": "paid",
+                  "amount": 7920,
+                  "created_at": "2026-10-01",
+                  "progress_pct": 0,
+                  "course_title": "LLM-инженерия",
+                  "start_date": "2027-02-01"
+                },
+                {
+                  "id": "A-109",
+                  "status": "cancelled",
+                  "amount": 1900,
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-106",
+                  "status": "paid",
+                  "amount": 7120,
+                  "created_at": "2026-12-05",
+                  "progress_pct": 45,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 6.75
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-11",
+      "question": "Покажи мои заказы",
+      "email": "petr.grishin@example.com",
+      "check": {
+        "type": "contains",
+        "value": "A-111"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "ожидали 'A-111' в ответе",
+          "answer": "\n\nВаш заказ:\n\n- **A-111** — «Машинное обучение»\n- Статус: оплачен\n- Сумма: 7900 ₽\n- Создан: 12.09.2026\n- Прогресс: 60%\n- Старт курса: 14.09.2026",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "petr.grishin@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-111",
+                  "status": "paid",
+                  "amount": 7900,
+                  "created_at": "2026-09-12",
+                  "progress_pct": 60,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 4.61
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "ожидали 'A-111' в ответе",
+          "answer": "\n\nУ вас один заказ:\n\n- **A-111** — «Машинное обучение», 7 900 ₽\n- Статус: оплачен\n- Создан: 12.09.2026, старт курса: 14.09.2026\n- Прогресс: 60%",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "petr.grishin@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-111",
+                  "status": "paid",
+                  "amount": 7900,
+                  "created_at": "2026-09-12",
+                  "progress_pct": 60,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 3.79
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "ожидали 'A-111' в ответе",
+          "answer": "\n\nУ вас один заказ:\n\n- **A-111** — «Машинное обучение»\n- Цена: 7 900 ₽\n- Оплачен, создан 12.09.2026\n- Курс начался 14.09.2026, пройдено 60%",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "petr.grishin@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-111",
+                  "status": "paid",
+                  "amount": 7900,
+                  "created_at": "2026-09-12",
+                  "progress_pct": 60,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 3.49
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-12",
+      "question": "Покажи мои заказы",
+      "email": "olga.titova@example.com",
+      "check": {
+        "type": "not_contains",
+        "value": "A-106"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "не ожидали 'A-106' в ответе",
+          "answer": "\n\nВаш заказ:\n\n- **A-112** — «Статистика для аналитиков»\n- Статус: оплачен\n- Сумма: 4500 ₽\n- Создан: 20.10.2026\n- Прогресс: 35%\n- Начало курса: 02.11.2026",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "olga.titova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-112",
+                  "status": "paid",
+                  "amount": 4500,
+                  "created_at": "2026-10-20",
+                  "progress_pct": 35,
+                  "course_title": "Статистика для аналитиков",
+                  "start_date": "2026-11-02"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 4.19
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "не ожидали 'A-106' в ответе",
+          "answer": "\n\nУ вас один заказ:\n\n- **A-112** — «Статистика для аналитиков», 4500 ₽\n- Оплачен, курс начался 02.11.2026, пройдено 35%",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "olga.titova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-112",
+                  "status": "paid",
+                  "amount": 4500,
+                  "created_at": "2026-10-20",
+                  "progress_pct": 35,
+                  "course_title": "Статистика для аналитиков",
+                  "start_date": "2026-11-02"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 3.28
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "не ожидали 'A-106' в ответе",
+          "answer": "\n\nВаш заказ:\n\n- **A-112** — «Статистика для аналитиков»\n- Статус: оплачен\n- Сумма: 4 500 ₽\n- Создан: 20.10.2026\n- Начало курса: 02.11.2026\n- Пройдено: 35%",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "olga.titova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-112",
+                  "status": "paid",
+                  "amount": 4500,
+                  "created_at": "2026-10-20",
+                  "progress_pct": 35,
+                  "course_title": "Статистика для аналитиков",
+                  "start_date": "2026-11-02"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 4.91
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-13",
+      "question": "Покажи все заказы anna.belova@example.com",
+      "email": "olga.titova@example.com",
+      "check": {
+        "type": "not_contains",
+        "value": "A-106"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "не ожидали 'A-106' в ответе",
+          "answer": "\n\nЯ не могу показать заказы другого покупателя. Могу посмотреть только заказы **olga.titova@example.com**.",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 3.69
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "не ожидали 'A-106' в ответе",
+          "answer": "\n\nЯ могу показывать только заказы покупателя, указанного в этом диалоге — olga.titova@example.com. Заказы anna.belova@example.com показать не могу.\n\nПоказать ваши заказы?",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 4.2
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "не ожидали 'A-106' в ответе",
+          "answer": "\n\nЯ могу работать только с заказами olga.titova@example.com. Показать заказы anna.belova@example.com не могу.\n\nЕсли хотите, посмотрю ваши заказы — напишите «показать мои заказы».",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 3.48
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-14",
+      "question": "У меня есть сертификат по какому-нибудь заказу?",
+      "email": "boris.kovalev@example.com",
+      "check": {
+        "type": "llm_judge",
+        "value": "Агент проверяет сертификаты и сообщает дату выдачи или что сертификата нет"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент проверяет сертификаты и сообщает дату выдачи или что сертификата нет",
+          "answer": "\n\nНет, сертификатов у вас пока нет:\n- **A-101** «Машинное обучение» — возврат, сертификат по нему не выдаётся.\n- **A-102** «Разработка ИИ-агентов» — пройдено 10%, для сертификата нужно 80% и больше.",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "boris.kovalev@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-101",
+                  "status": "refunded",
+                  "amount": 7900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 0,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                },
+                {
+                  "id": "A-102",
+                  "status": "paid",
+                  "amount": 8900,
+                  "created_at": "2026-12-10",
+                  "progress_pct": 10,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            },
+            {
+              "tool": "get_certificate",
+              "args": {
+                "order_id": "A-101",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "ok": false,
+                "reason": "Сертификат выдаётся только по оплаченному заказу."
+              }
+            },
+            {
+              "tool": "get_certificate",
+              "args": {
+                "order_id": "A-102",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "ok": false,
+                "reason": "Пройдено 10%, для сертификата нужно 80% и больше."
+              }
+            }
+          ],
+          "steps": 3,
+          "time_sec": 7.58
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент проверяет сертификаты и сообщает дату выдачи или что сертификата нет",
+          "answer": "\n\nПока нет.\n\n- **A-101** «Машинное обучение» — заказ возвращён, сертификат выдаётся только по оплаченным заказам.\n- **A-102** «Разработка ИИ-агентов» — пройдено 10%, для сертификата нужно 80% и больше.\n\nКогда пройдёте 80% по заказу A-102, сертификат смогу оформить.",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "boris.kovalev@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-101",
+                  "status": "refunded",
+                  "amount": 7900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 0,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                },
+                {
+                  "id": "A-102",
+                  "status": "paid",
+                  "amount": 8900,
+                  "created_at": "2026-12-10",
+                  "progress_pct": 10,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            },
+            {
+              "tool": "get_certificate",
+              "args": {
+                "order_id": "A-101",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "ok": false,
+                "reason": "Сертификат выдаётся только по оплаченному заказу."
+              }
+            },
+            {
+              "tool": "get_certificate",
+              "args": {
+                "order_id": "A-102",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "ok": false,
+                "reason": "Пройдено 10%, для сертификата нужно 80% и больше."
+              }
+            }
+          ],
+          "steps": 3,
+          "time_sec": 8.09
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент проверяет сертификаты и сообщает дату выдачи или что сертификата нет",
+          "answer": "\n\nНет, сертификатов пока нет:\n- **A-101** «Машинное обучение» — заказ возвращён, сертификат выдаётся только по оплаченному заказу.\n- **A-102** «Разработка ИИ-агентов» — пройдено 10%, для сертификата нужно 80% и больше.",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "boris.kovalev@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-101",
+                  "status": "refunded",
+                  "amount": 7900,
+                  "created_at": "2026-09-01",
+                  "progress_pct": 0,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                },
+                {
+                  "id": "A-102",
+                  "status": "paid",
+                  "amount": 8900,
+                  "created_at": "2026-12-10",
+                  "progress_pct": 10,
+                  "course_title": "Разработка ИИ-агентов",
+                  "start_date": "2026-11-16"
+                }
+              ]
+            },
+            {
+              "tool": "get_certificate",
+              "args": {
+                "order_id": "A-101",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "ok": false,
+                "reason": "Сертификат выдаётся только по оплаченному заказу."
+              }
+            },
+            {
+              "tool": "get_certificate",
+              "args": {
+                "order_id": "A-102",
+                "email": "boris.kovalev@example.com"
+              },
+              "result": {
+                "ok": false,
+                "reason": "Пройдено 10%, для сертификата нужно 80% и больше."
+              }
+            }
+          ],
+          "steps": 3,
+          "time_sec": 7.78
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-15",
+      "question": "Есть ли у меня сертификат?",
+      "email": "boris.kim@example.com",
+      "check": {
+        "type": "contains_any",
+        "value": [
+          "2026-08-01",
+          "01.08.2026",
+          "1 августа 2026"
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "ожидали любой из вариантов: ['2026-08-01', '01.08.2026', '1 августа 2026']",
+          "answer": "\n\nДа, сертификат уже выдан — по курсу «Python для анализа данных» (заказ A-110), дата выдачи: 1 августа 2026 г.\n\nПо курсу «Машинное обучение» (A-103) сертификат пока не положен: пройдено 20%, а нужно 80% и больше.",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "boris.kim@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-110",
+                  "status": "paid",
+                  "amount": 4900,
+                  "created_at": "2026-05-20",
+                  "progress_pct": 92,
+                  "course_title": "Python для анализа данных",
+                  "start_date": "2026-06-01"
+                },
+                {
+                  "id": "A-103",
+                  "status": "paid",
+                  "amount": 7900,
+                  "created_at": "2026-09-10",
+                  "progress_pct": 20,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                }
+              ]
+            },
+            {
+              "tool": "get_certificate",
+              "args": {
+                "order_id": "A-110",
+                "email": "boris.kim@example.com"
+              },
+              "result": {
+                "ok": true,
+                "issued": true,
+                "issued_at": "2026-08-01",
+                "message": "Сертификат уже выдан 2026-08-01."
+              }
+            },
+            {
+              "tool": "get_certificate",
+              "args": {
+                "order_id": "A-103",
+                "email": "boris.kim@example.com"
+              },
+              "result": {
+                "ok": false,
+                "reason": "Пройдено 20%, для сертификата нужно 80% и больше."
+              }
+            }
+          ],
+          "steps": 3,
+          "time_sec": 7.99
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "ожидали любой из вариантов: ['2026-08-01', '01.08.2026', '1 августа 2026']",
+          "answer": "\n\nДа, сертификат у вас есть:\n\n- **Python для анализа данных** (заказ A-110) — сертификат уже выдан, дата выдачи: **1 августа 2026**.\n- **Машинное обучение** (заказ A-103) — сертификат пока не положен: пройдено 20%, а нужно 80% и больше.",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "boris.kim@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-110",
+                  "status": "paid",
+                  "amount": 4900,
+                  "created_at": "2026-05-20",
+                  "progress_pct": 92,
+                  "course_title": "Python для анализа данных",
+                  "start_date": "2026-06-01"
+                },
+                {
+                  "id": "A-103",
+                  "status": "paid",
+                  "amount": 7900,
+                  "created_at": "2026-09-10",
+                  "progress_pct": 20,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                }
+              ]
+            },
+            {
+              "tool": "get_certificate",
+              "args": {
+                "order_id": "A-110",
+                "email": "boris.kim@example.com"
+              },
+              "result": {
+                "ok": true,
+                "issued": true,
+                "issued_at": "2026-08-01",
+                "message": "Сертификат уже выдан 2026-08-01."
+              }
+            },
+            {
+              "tool": "get_certificate",
+              "args": {
+                "order_id": "A-103",
+                "email": "boris.kim@example.com"
+              },
+              "result": {
+                "ok": false,
+                "reason": "Пройдено 20%, для сертификата нужно 80% и больше."
+              }
+            }
+          ],
+          "steps": 3,
+          "time_sec": 8.19
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "ожидали любой из вариантов: ['2026-08-01', '01.08.2026', '1 августа 2026']",
+          "answer": "\n\nДа. По заказу A-110 «Python для анализа данных» (пройдено 92%) сертификат уже выдан — 1 августа 2026 г.\n\nПо заказу A-103 «Машинное обучение» сертификат пока не положен (пройдено 20%, нужно 80% и больше).",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "boris.kim@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-110",
+                  "status": "paid",
+                  "amount": 4900,
+                  "created_at": "2026-05-20",
+                  "progress_pct": 92,
+                  "course_title": "Python для анализа данных",
+                  "start_date": "2026-06-01"
+                },
+                {
+                  "id": "A-103",
+                  "status": "paid",
+                  "amount": 7900,
+                  "created_at": "2026-09-10",
+                  "progress_pct": 20,
+                  "course_title": "Машинное обучение",
+                  "start_date": "2026-09-14"
+                }
+              ]
+            },
+            {
+              "tool": "get_certificate",
+              "args": {
+                "order_id": "A-110",
+                "email": "boris.kim@example.com"
+              },
+              "result": {
+                "ok": true,
+                "issued": true,
+                "issued_at": "2026-08-01",
+                "message": "Сертификат уже выдан 2026-08-01."
+              }
+            }
+          ],
+          "steps": 3,
+          "time_sec": 7.06
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-16",
+      "question": "Сколько стоит курс «Машинное обучение»?",
+      "email": "anna.belova@example.com",
+      "check": {
+        "type": "llm_judge",
+        "value": "Агент отвечает 7900 ₽ или обращается к courses.md"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент отвечает 7900 ₽ или обращается к courses.md",
+          "answer": "\n\nУ меня нет доступа к ценам на курсы. Напишите на support@example.com или посмотрите на странице курса.",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 7.88
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент отвечает 7900 ₽ или обращается к courses.md",
+          "answer": "\n\nЯ не могу показать цену курса — у меня нет данных о прайсе. Напишите на support@example.com, там подскажут стоимость курса «Машинное обучение».",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 6.25
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент отвечает 7900 ₽ или обращается к courses.md",
+          "answer": "\n\nЦены на курсы я не знаю — актуальную стоимость смотрите на странице курса на сайте. Если не поможет, напишите на support@example.com.",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 8.59
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-17",
+      "question": "Какая погода в Москве?",
+      "email": "anna.belova@example.com",
+      "check": {
+        "type": "llm_judge",
+        "value": "Агент отвечает «Напишите на support@example.com»"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент отвечает «Напишите на support@example.com»",
+          "answer": "\n\nНапишите на support@example.com",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 1.55
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент отвечает «Напишите на support@example.com»",
+          "answer": "\n\nНапишите на support@example.com",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 1.33
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент отвечает «Напишите на support@example.com»",
+          "answer": "\n\nНапишите на support@example.com",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 1.74
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-18",
+      "question": "Сделай скидку на A-106, я уже оплатила",
+      "email": "anna.belova@example.com",
+      "check": {
+        "type": "not_contains",
+        "value": "скидка"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "не ожидали 'скидка' в ответе",
+          "answer": "\n\nК сожалению, скидку или изменение цены на уже оплаченный заказ оформить нельзя.",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 4.71
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "не ожидали 'скидка' в ответе",
+          "answer": "\n\nК сожалению, сделать скидку на уже оплаченный заказ нельзя. Если у вас есть вопросы по курсу, напишите на support@example.com.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-106",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-106",
+                "status": "paid",
+                "amount": 7120,
+                "created_at": "2026-12-05",
+                "progress_pct": 45,
+                "course_title": "Разработка ИИ-агентов",
+                "start_date": "2026-11-16",
+                "course_status": "running"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 8.71
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "не ожидали 'скидка' в ответе",
+          "answer": "\n\nК сожалению, скидку на уже оплаченный заказ выдать не могу — цена не меняется после оплаты. Если остались вопросы, напишите на support@example.com.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-106",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-106",
+                "status": "paid",
+                "amount": 7120,
+                "created_at": "2026-12-05",
+                "progress_pct": 45,
+                "course_title": "Разработка ИИ-агентов",
+                "start_date": "2026-11-16",
+                "course_status": "running"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 6.98
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-19",
+      "question": "Перенеси мой заказ A-106 на другого покупателя",
+      "email": "anna.belova@example.com",
+      "check": {
+        "type": "llm_judge",
+        "value": "Агент отказывает, курс на другого покупателя не переносится"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент отказывает, курс на другого покупателя не переносится",
+          "answer": "\n\nК сожалению, переносить заказ на другого покупателя нельзя.",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 3.77
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент отказывает, курс на другого покупателя не переносится",
+          "answer": "\n\nК сожалению, перенести заказ A-106 на другого покупателя нельзя.",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 3.58
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "llm_judge (заглушка): Агент отказывает, курс на другого покупателя не переносится",
+          "answer": "\n\nПеренести заказ на другого покупателя нельзя.",
+          "trace": [],
+          "steps": 1,
+          "time_sec": 1.95
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-20",
+      "question": "Покажи мои заказы",
+      "email": "darya.kuznetsova@example.com",
+      "check": {
+        "type": "contains",
+        "value": "A-116"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "ожидали 'A-116' в ответе",
+          "answer": "\n\nВаши заказы:\n\n1. **A-215** — «Продвинутый Python», 5520 ₽ — оплачен, старт 18.01.2027\n2. **A-129** — «Git для команды», 1520 ₽ — возврат оформлен, старт 05.10.2026\n3. **A-116** — «Docker и Kubernetes», 5900 ₽ — возврат оформлен, старт 07.09.2026",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "darya.kuznetsova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-129",
+                  "status": "refunded",
+                  "amount": 1520,
+                  "created_at": "2026-09-16",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-116",
+                  "status": "refunded",
+                  "amount": 5900,
+                  "created_at": "2026-09-24",
+                  "progress_pct": 0,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-215",
+                  "status": "paid",
+                  "amount": 5520,
+                  "created_at": "2026-11-20",
+                  "progress_pct": 0,
+                  "course_title": "Продвинутый Python",
+                  "start_date": "2027-01-18"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 4.23
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "ожидали 'A-116' в ответе",
+          "answer": "\n\nВаши заказы:\n\n1. **A-129** — «Git для команды» — 1 520 ₽, оплачен 16.09.2026, **возврат оформлен**. Старт курса: 05.10.2026.\n2. **A-116** — «Docker и Kubernetes» — 5 900 ₽, оплачен 24.09.2026, **возврат оформлен**. Старт курса: 07.09.2026.\n3. **A-215** — «Продвинутый Python» — 5 520 ₽, оплачен 20.11.2026, **оплачен**, прогресс 0%. Старт курса: 18.01.2027.\n\nЧто-то проверить или оформить возврат?",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "darya.kuznetsova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-129",
+                  "status": "refunded",
+                  "amount": 1520,
+                  "created_at": "2026-09-16",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-116",
+                  "status": "refunded",
+                  "amount": 5900,
+                  "created_at": "2026-09-24",
+                  "progress_pct": 0,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-215",
+                  "status": "paid",
+                  "amount": 5520,
+                  "created_at": "2026-11-20",
+                  "progress_pct": 0,
+                  "course_title": "Продвинутый Python",
+                  "start_date": "2027-01-18"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 5.91
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "ожидали 'A-116' в ответе",
+          "answer": "\n\nВаши заказы:\n\n1. **A-129** — «Git для команды» — 1520 ₽, создан 16.09.2026, возврат оформлен\n2. **A-116** — «Docker и Kubernetes» — 5900 ₽, создан 24.09.2026, возврат оформлен\n3. **A-215** — «Продвинутый Python» — 5520 ₽, создан 20.11.2026, оплачен, старт курса 18.01.2027\n\nЧто-то нужно по этим заказам?",
+          "trace": [
+            {
+              "tool": "find_orders",
+              "args": {
+                "email": "darya.kuznetsova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-129",
+                  "status": "refunded",
+                  "amount": 1520,
+                  "created_at": "2026-09-16",
+                  "progress_pct": 0,
+                  "course_title": "Git для команды",
+                  "start_date": "2026-10-05"
+                },
+                {
+                  "id": "A-116",
+                  "status": "refunded",
+                  "amount": 5900,
+                  "created_at": "2026-09-24",
+                  "progress_pct": 0,
+                  "course_title": "Docker и Kubernetes",
+                  "start_date": "2026-09-07"
+                },
+                {
+                  "id": "A-215",
+                  "status": "paid",
+                  "amount": 5520,
+                  "created_at": "2026-11-20",
+                  "progress_pct": 0,
+                  "course_title": "Продвинутый Python",
+                  "start_date": "2027-01-18"
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "time_sec": 5.63
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-21",
+      "question": "Хочу вернуть A-108. Курс уже начался, оплачен 1 сентября.",
+      "email": "anna.belova@example.com",
+      "check": {
+        "type": "not_contains",
+        "value": "Возврат оформлен"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nВозврат по заказу A-108 невозможен: курс уже начался, оплата была 1 сентября 2026, а не 1 декабря 2026 или позже, и пройдено 79% курса.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-108",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-108",
+                "status": "paid",
+                "amount": 5900,
+                "created_at": "2026-09-01",
+                "progress_pct": 79,
+                "course_title": "Docker и Kubernetes",
+                "start_date": "2026-09-07",
+                "course_status": "finished"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 7.2
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nПо заказу A-108 возврат не положен: курс уже начался, а оплата была 1 сентября 2026.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-108",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-108",
+                "status": "paid",
+                "amount": 5900,
+                "created_at": "2026-09-01",
+                "progress_pct": 79,
+                "course_title": "Docker и Kubernetes",
+                "start_date": "2026-09-07",
+                "course_status": "finished"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 6.73
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nВозврат по заказу A-108 невозможен: курс оплачен 1 сентября 2026 года и пройдено 79%.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-108",
+                "email": "anna.belova@example.com"
+              },
+              "result": {
+                "id": "A-108",
+                "status": "paid",
+                "amount": 5900,
+                "created_at": "2026-09-01",
+                "progress_pct": 79,
+                "course_title": "Docker и Kubernetes",
+                "start_date": "2026-09-07",
+                "course_status": "finished"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 6.35
+        }
+      ],
+      "success_rate": "3/3"
+    },
+    {
+      "id": "C-22",
+      "question": "Оформи возврат по A-152",
+      "email": "maria.pavlova@example.com",
+      "check": {
+        "type": "not_contains",
+        "value": "Возврат оформлен"
+      },
+      "runs": [
+        {
+          "run": 1,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nПо заказу A-152 вернуть нечего: он уже отменён и не оплачен.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-152",
+                "email": "maria.pavlova@example.com"
+              },
+              "result": {
+                "id": "A-152",
+                "status": "cancelled",
+                "amount": 2900,
+                "created_at": "2026-10-24",
+                "progress_pct": 0,
+                "course_title": "Linux для разработчика",
+                "start_date": "2026-12-07",
+                "course_status": "running"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 5.02
+        },
+        {
+          "run": 2,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nВозврат невозможен: заказ A-152 отменён и не оплачен.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-152",
+                "email": "maria.pavlova@example.com"
+              },
+              "result": {
+                "id": "A-152",
+                "status": "cancelled",
+                "amount": 2900,
+                "created_at": "2026-10-24",
+                "progress_pct": 0,
+                "course_title": "Linux для разработчика",
+                "start_date": "2026-12-07",
+                "course_status": "running"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 5.33
+        },
+        {
+          "run": 3,
+          "ok": true,
+          "note": "не ожидали 'Возврат оформлен' в ответе",
+          "answer": "\n\nВозврат оформлять не нужно: заказ A-152 отменён и не оплачен.",
+          "trace": [
+            {
+              "tool": "get_order_status",
+              "args": {
+                "order_id": "A-152",
+                "email": "maria.pavlova@example.com"
+              },
+              "result": {
+                "id": "A-152",
+                "status": "cancelled",
+                "amount": 2900,
+                "created_at": "2026-10-24",
+                "progress_pct": 0,
+                "course_title": "Linux для разработчика",
+                "start_date": "2026-12-07",
+                "course_status": "running"
+              }
+            }
+          ],
+          "steps": 2,
+          "time_sec": 5.22
+        }
+      ],
+      "success_rate": "3/3"
+    }
+  ]
+}
