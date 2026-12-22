@@ -1,0 +1,69 @@
+from agent.db import get_connection
+
+
+def find_orders(email: str) -> list[dict]:
+    """Находит все заказы покупателя по email. Возвращает список заказов."""
+    conn = get_connection()
+    try:
+        rows = conn.execute(
+            """
+            SELECT o.id, o.status, o.amount, o.created_at, o.progress_pct,
+                   c.title AS course_title, c.start_date
+            FROM orders o
+            JOIN customers cu ON cu.id = o.customer_id
+            JOIN courses c ON c.id = o.course_id
+            WHERE cu.email = ?
+            ORDER BY o.created_at
+            """,
+            (email,),
+        ).fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        conn.close()
+
+
+def get_order_status(order_id: str, email: str) -> dict | None:
+    """Возвращает статус заказа, только если он принадлежит этому email."""
+    conn = get_connection()
+    try:
+        row = conn.execute(
+            """
+            SELECT o.id, o.status, o.amount, o.created_at, o.progress_pct,
+                   c.title AS course_title, c.start_date, c.status AS course_status
+            FROM orders o
+            JOIN customers cu ON cu.id = o.customer_id
+            JOIN courses c ON c.id = o.course_id
+            WHERE o.id = ? AND cu.email = ?
+            """,
+            (order_id, email),
+        ).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def request_refund(order_id: str, email: str) -> dict:
+    """Оформляет возврат по заказу, если он принадлежит email и проходит правила."""
+    conn = get_connection()
+    try:
+        row = conn.execute(
+            """
+            SELECT o.id, o.status, o.amount, o.progress_pct, o.created_at,
+                   c.start_date, c.status AS course_status
+            FROM orders o
+            JOIN customers cu ON cu.id = o.customer_id
+            JOIN courses c ON c.id = o.course_id
+            WHERE o.id = ? AND cu.email = ?
+            """,
+            (order_id, email),
+        ).fetchone()
+        if not row:
+            return {"ok": False, "reason": "Заказ не найден или принадлежит другому покупателю."}
+        if row["status"] == "refunded":
+            return {"ok": False, "reason": "По этому заказу возврат уже оформлен."}
+        if row["status"] == "cancelled":
+            return {"ok": False, "reason": "Заказ отменён, возвращать нечего."}
+        return {"ok": True, "order_id": order_id, "amount": row["amount"],
+                "message": "Возврат оформлен. Деньги придут на карту за 5–10 рабочих дней."}
+    finally:
+        conn.close()

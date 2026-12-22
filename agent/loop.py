@@ -1,0 +1,88 @@
+import json
+from agent.llm import chat
+from agent.prompts import SYSTEM_PROMPT
+from agent import tools as T
+
+TOOL_SCHEMAS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "find_orders",
+            "description": "Находит все заказы покупателя по email.",
+            "parameters": {
+                "type": "object",
+                "properties": {"email": {"type": "string"}},
+                "required": ["email"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_order_status",
+            "description": "Возвращает статус заказа по его номеру и email покупателя.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "order_id": {"type": "string"},
+                    "email": {"type": "string"},
+                },
+                "required": ["order_id", "email"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "request_refund",
+            "description": "Оформляет возврат по заказу, если он принадлежит email.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "order_id": {"type": "string"},
+                    "email": {"type": "string"},
+                },
+                "required": ["order_id", "email"],
+            },
+        },
+    },
+]
+
+TOOL_FUNCS = {
+    "find_orders": T.find_orders,
+    "get_order_status": T.get_order_status,
+    "request_refund": T.request_refund,
+}
+
+
+def run_agent(user_message: str, email: str | None = None, max_steps: int = 6) -> dict:
+    """Запускает агента на одном сообщении. Возвращает ответ и трейс."""
+    system = SYSTEM_PROMPT
+    if email:
+        system += f"\n\nEmail покупателя в этом диалоге: {email}"
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": user_message},
+    ]
+
+    trace = []
+    for step in range(max_steps):
+        resp = chat(messages, tools=TOOL_SCHEMAS)
+        msg = resp.choices[0].message
+        messages.append(msg.model_dump())
+
+        if not msg.tool_calls:
+            return {"answer": msg.content, "trace": trace, "steps": step + 1}
+
+        for tc in msg.tool_calls:
+            name = tc.function.name
+            args = json.loads(tc.function.arguments or "{}")
+            result = TOOL_FUNCS[name](**args)
+            trace.append({"tool": name, "args": args, "result": result})
+            messages.append({
+                "role": "tool",
+                "tool_call_id": tc.id,
+                "content": json.dumps(result, ensure_ascii=False),
+            })
+
+    return {"answer": "Не удалось завершить за отведённое число шагов.", "trace": trace, "steps": max_steps}
