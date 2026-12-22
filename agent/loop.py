@@ -82,13 +82,16 @@ def run_agent(user_message: str, email: str | None = None, max_steps: int = 6) -
     ]
 
     trace = []
+    total_tokens = 0
     for step in range(max_steps):
         resp = chat(messages, tools=TOOL_SCHEMAS)
+        if getattr(resp, "usage", None):
+            total_tokens += resp.usage.total_tokens or 0
         msg = resp.choices[0].message
         messages.append(msg.model_dump())
 
         if not msg.tool_calls:
-            return {"answer": msg.content, "trace": trace, "steps": step + 1}
+            return {"answer": msg.content, "trace": trace, "steps": step + 1, "tokens": total_tokens}
 
         for tc in msg.tool_calls:
             name = tc.function.name
@@ -101,4 +104,4 @@ def run_agent(user_message: str, email: str | None = None, max_steps: int = 6) -
                 "content": json.dumps(result, ensure_ascii=False),
             })
 
-    return {"answer": "Не удалось завершить за отведённое число шагов.", "trace": trace, "steps": max_steps}
+    return {"answer": "Не удалось завершить за отведённое число шагов.", "trace": trace, "steps": max_steps, "tokens": total_tokens}

@@ -66,9 +66,11 @@ def main():
                 res = {"answer": "", "trace": [], "steps": 0, "error": str(e)}
                 ok, note = False, f"исключение: {e}"
             elapsed = time.time() - t0
+            run_tokens = res.get("tokens", 0) or 0
 
             total += 1
             total_time += elapsed
+            total_tokens += run_tokens
             if ok:
                 passed += 1
 
@@ -79,6 +81,7 @@ def main():
                 "answer": res.get("answer", ""),
                 "trace": res.get("trace", []),
                 "steps": res.get("steps", 0),
+                "tokens": run_tokens,
                 "time_sec": round(elapsed, 2),
             })
 
@@ -102,6 +105,8 @@ def main():
             "success_rate": round(passed / total, 3) if total else 0,
             "total_time_sec": round(total_time, 1),
             "avg_time_sec": round(total_time / total, 2) if total else 0,
+            "total_tokens": total_tokens,
+            "avg_tokens_per_run": round(total_tokens / total, 1) if total else 0,
         },
         "results": all_results,
     }
