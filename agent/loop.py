@@ -2,6 +2,7 @@ import json
 from agent.llm import chat
 from agent.prompts import SYSTEM_PROMPT
 from agent import tools as T
+from agent.rag import search_docs
 
 TOOL_SCHEMAS = [
     {
@@ -61,6 +62,18 @@ TOOL_SCHEMAS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_docs",
+            "description": "Ищет информацию в правилах магазина (rules.md) и описаниях курсов (courses.md).",
+            "parameters": {
+                "type": "object",
+                "properties": {"query": {"type": "string"}},
+                "required": ["query"],
+            },
+        },
+    },
 ]
 
 TOOL_FUNCS = {
@@ -68,6 +81,7 @@ TOOL_FUNCS = {
     "get_order_status": T.get_order_status,
     "request_refund": T.request_refund,
     "get_certificate": T.get_certificate,
+    "search_docs": search_docs,
 }
 
 

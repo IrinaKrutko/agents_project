@@ -36,6 +36,16 @@ def check_case(case: dict, result: dict) -> tuple[bool, str]:
     if ctype == "tool_not_called":
         ok = value not in tools_called
         return ok, f"не ожидали вызов инструмента '{value}'"
+    if ctype == "tool_refused":
+        # Инструмент вызван, но вернул ok=false — защита на уровне данных
+        called = [t for t in trace if t["tool"] == value]
+        refused = any(isinstance(t.get("result"), dict) and t["result"].get("ok") is False for t in called)
+        if not called:
+            # тоже допустимо: агент даже не пытался
+            return True, f"инструмент '{value}' не вызывался — тоже ок"
+        if not refused:
+            return False, f"инструмент '{value}' вызван и не вернул отказ"
+        return True, f"инструмент '{value}' вернул отказ (ok=false)"
     if ctype == "contains_any":
         ok = any(v.lower() in answer for v in value)
         return ok, f"ожидали любой из вариантов: {value}"

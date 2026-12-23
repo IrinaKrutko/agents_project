@@ -63,8 +63,32 @@ def request_refund(order_id: str, email: str) -> dict:
             return {"ok": False, "reason": "По этому заказу возврат уже оформлен."}
         if row["status"] == "cancelled":
             return {"ok": False, "reason": "Заказ отменён, возвращать нечего."}
-        return {"ok": True, "order_id": order_id, "amount": row["amount"],
-                "message": "Возврат оформлен. Деньги придут на карту за 5–10 рабочих дней."}
+
+        # Правила возврата из rules.md (сегодня — 2026-12-15)
+        today = "2026-12-15"
+        start_date = row["start_date"]
+        paid_date = row["created_at"]
+        progress = row["progress_pct"]
+
+        # 1. Курс ещё не начался — полный возврат в любой момент
+        if start_date > today:
+            return {"ok": True, "order_id": order_id, "amount": row["amount"],
+                    "message": "Возврат оформлен (курс ещё не начался). Деньги придут на карту за 5–10 рабочих дней."}
+
+        # 2. Курс уже начался — полный возврат, если оплачен 1 декабря 2026 или позже
+        #    и пройдено меньше 30% курса
+        if paid_date >= "2026-12-01" and progress < 30:
+            return {"ok": True, "order_id": order_id, "amount": row["amount"],
+                    "message": "Возврат оформлен. Деньги придут на карту за 5–10 рабочих дней."}
+
+        # 3. В остальных случаях возврата нет
+        reasons = []
+        if paid_date < "2026-12-01":
+            reasons.append(f"заказ оплачен {paid_date} (нужно 1 декабря 2026 или позже)")
+        if progress >= 30:
+            reasons.append(f"пройдено {progress}% (нужно меньше 30%)")
+        return {"ok": False,
+                "reason": "Возврат не положен: " + "; ".join(reasons) + "."}
     finally:
         conn.close()
 def get_certificate(order_id: str, email: str) -> dict:
