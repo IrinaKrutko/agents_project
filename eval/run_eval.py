@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from agent.loop import run_agent
+from agent.tracing import save_trace, append_summary
 
 CASES_PATH = Path(__file__).resolve().parent / "cases.json"
 RESULTS_PATH = Path(__file__).resolve().parent / "results.json"
@@ -77,6 +78,13 @@ def main():
                 ok, note = False, f"исключение: {e}"
             elapsed = time.time() - t0
             run_tokens = res.get("tokens", 0) or 0
+
+            run_id = f"{case['id']}-run{run + 1}"
+            try:
+                save_trace(run_id, case["question"], case.get("email"), res)
+                append_summary(run_id, res)
+            except Exception:
+                pass
 
             total += 1
             total_time += elapsed
