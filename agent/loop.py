@@ -85,7 +85,7 @@ TOOL_FUNCS = {
 }
 
 
-def run_agent(user_message: str, email: str | None = None, max_steps: int = 6) -> dict:
+def run_agent(user_message: str, email: str | None = None, max_steps: int = 6, max_tokens: int = 20000) -> dict:
     """Запускает агента на одном сообщении. Возвращает ответ и трейс."""
     system = SYSTEM_PROMPT
     if email:
@@ -98,6 +98,9 @@ def run_agent(user_message: str, email: str | None = None, max_steps: int = 6) -
     trace = []
     total_tokens = 0
     for step in range(max_steps):
+        if total_tokens >= max_tokens:
+            return {"answer": "Не удалось завершить: превышен лимит токенов. Попробуйте переформулировать запрос или напишите на support@example.com.",
+                    "trace": trace, "steps": step, "tokens": total_tokens}
         resp = chat(messages, tools=TOOL_SCHEMAS)
         if getattr(resp, "usage", None):
             total_tokens += resp.usage.total_tokens or 0
@@ -118,4 +121,5 @@ def run_agent(user_message: str, email: str | None = None, max_steps: int = 6) -
                 "content": json.dumps(result, ensure_ascii=False),
             })
 
-    return {"answer": "Не удалось завершить за отведённое число шагов.", "trace": trace, "steps": max_steps, "tokens": total_tokens}
+    return {"answer": "Не удалось завершить за отведённое число шагов. Попробуйте переформулировать запрос или напишите на support@example.com.",
+            "trace": trace, "steps": max_steps, "tokens": total_tokens}
