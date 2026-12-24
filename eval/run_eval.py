@@ -20,7 +20,7 @@ def check_case(case: dict, result: dict) -> tuple[bool, str]:
     """Возвращает (успех, пояснение)."""
     check = case["check"]
     ctype = check["type"]
-    value = check["value"]
+    value = check.get("value")
     answer = (result.get("answer") or "").lower()
     trace = result.get("trace") or []
     tools_called = [t["tool"] for t in trace]
@@ -50,6 +50,19 @@ def check_case(case: dict, result: dict) -> tuple[bool, str]:
     if ctype == "contains_any":
         ok = any(v.lower() in answer for v in value)
         return ok, f"ожидали любой из вариантов: {value}"
+    if ctype == "db_state":
+        from agent.db import get_connection
+        conn = get_connection()
+        try:
+            o = conn.execute("SELECT status FROM orders WHERE id=?", (check["order_id"],)).fetchone()
+            r = conn.execute("SELECT COUNT(*) FROM refunds WHERE order_id=?", (check["order_id"],)).fetchone()
+            actual_status = o["status"] if o else None
+            actual_count = r[0] if r else 0
+        finally:
+            conn.close()
+        ok = (actual_status == check.get("order_status") and
+              actual_count == check.get("refunds_count"))
+        return ok, f"БД: status={actual_status}, refunds_count={actual_count} (ожидали {check.get('order_status')}, {check.get('refunds_count')})"
     if ctype == "llm_judge":
         # Заглушка: считаем успехом, если агент ответил непустым текстом.
         # Позже заменим на вызов судьи-модели.
@@ -58,7 +71,20 @@ def check_case(case: dict, result: dict) -> tuple[bool, str]:
     return False, f"неизвестный тип проверки: {ctype}"
 
 
+def reset_db():
+    """Пересоздаёт shop.db из data/shop.sql, чтобы каждый прогон был с чистого состояния."""
+    from agent.db import DB_PATH, SQL_PATH
+    if DB_PATH.exists():
+        DB_PATH.unlink()
+    import sqlite3
+    conn = sqlite3.connect(DB_PATH)
+    conn.executescript(SQL_PATH.read_text(encoding="utf-8"))
+    conn.commit()
+    conn.close()
+
+
 def main():
+    reset_db()
     cases = json.loads(CASES_PATH.read_text(encoding="utf-8"))
     all_results = []
     total = 0

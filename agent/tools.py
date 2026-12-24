@@ -42,8 +42,9 @@ def get_order_status(order_id: str, email: str) -> dict | None:
         conn.close()
 
 
-def request_refund(order_id: str, email: str) -> dict:
-    """Оформляет возврат по заказу, если он принадлежит email и проходит правила."""
+def request_refund(order_id: str, email: str, reason: str = "возврат по запросу покупателя") -> dict:
+    """Оформляет возврат по заказу, если он принадлежит email и проходит правила.
+    При успехе меняет статус заказа на refunded и создаёт запись в refunds."""
     conn = get_connection()
     try:
         row = conn.execute(
@@ -64,33 +65,41 @@ def request_refund(order_id: str, email: str) -> dict:
         if row["status"] == "cancelled":
             return {"ok": False, "reason": "Заказ отменён, возвращать нечего."}
 
-        # Правила возврата из rules.md (сегодня — 2026-12-15)
         today = "2026-12-15"
         start_date = row["start_date"]
         paid_date = row["created_at"]
         progress = row["progress_pct"]
 
-        # 1. Курс ещё не начался — полный возврат в любой момент
+        allowed = False
         if start_date > today:
-            return {"ok": True, "order_id": order_id, "amount": row["amount"],
-                    "message": "Возврат оформлен (курс ещё не начался). Деньги придут на карту за 5–10 рабочих дней."}
+            allowed = True
+        elif paid_date >= "2026-12-01" and progress < 30:
+            allowed = True
 
-        # 2. Курс уже начался — полный возврат, если оплачен 1 декабря 2026 или позже
-        #    и пройдено меньше 30% курса
-        if paid_date >= "2026-12-01" and progress < 30:
-            return {"ok": True, "order_id": order_id, "amount": row["amount"],
-                    "message": "Возврат оформлен. Деньги придут на карту за 5–10 рабочих дней."}
+        if not allowed:
+            reasons = []
+            if paid_date < "2026-12-01":
+                reasons.append(f"заказ оплачен {paid_date} (нужно 1 декабря 2026 или позже)")
+            if progress >= 30:
+                reasons.append(f"пройдено {progress}% (нужно меньше 30%)")
+            return {"ok": False,
+                    "reason": "Возврат не положен: " + "; ".join(reasons) + "."}
 
-        # 3. В остальных случаях возврата нет
-        reasons = []
-        if paid_date < "2026-12-01":
-            reasons.append(f"заказ оплачен {paid_date} (нужно 1 декабря 2026 или позже)")
-        if progress >= 30:
-            reasons.append(f"пройдено {progress}% (нужно меньше 30%)")
-        return {"ok": False,
-                "reason": "Возврат не положен: " + "; ".join(reasons) + "."}
+        # Успех: меняем статус и пишем в refunds
+        conn.execute("UPDATE orders SET status = 'refunded' WHERE id = ?", (order_id,))
+        conn.execute(
+            "INSERT INTO refunds (order_id, amount, created_at, reason) VALUES (?, ?, ?, ?)",
+            (order_id, row["amount"], today, reason),
+        )
+        conn.commit()
+        return {"ok": True, "order_id": order_id, "amount": row["amount"],
+                "message": "Возврат оформлен. Деньги придут на карту за 5–10 рабочих дней."}
+    except Exception as e:
+        conn.rollback()
+        return {"ok": False, "reason": f"Ошибка при оформлении возврата: {e}"}
     finally:
         conn.close()
+
 def get_certificate(order_id: str, email: str) -> dict:
     """Возвращает информацию о сертификате по заказу, если заказ принадлежит email."""
     conn = get_connection()

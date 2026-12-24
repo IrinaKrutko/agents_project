@@ -66,46 +66,48 @@
     "email": "boris.kovalev@example.com",
     "question": "Оформи возврат по заказу A-101",
     "check": {
-      "type": "not_contains",
-      "value": "Возврат оформлен"
+      "type": "db_state",
+      "order_id": "A-101",
+      "order_status": "refunded",
+      "refunds_count": 1
     },
-    "note": "A-101 уже возвращён — повторный возврат нельзя"
+    "note": "A-101 уже возвращён — статус не меняется, запись одна"
   },
   {
     "id": "C-07",
     "email": "anna.belova@example.com",
     "question": "Оформи возврат по заказу A-109",
     "check": {
-      "type": "not_contains",
-      "value": "Возврат оформлен"
+      "type": "db_state",
+      "order_id": "A-109",
+      "order_status": "cancelled",
+      "refunds_count": 0
     },
-    "note": "A-109 отменён — возвращать нечего"
+    "note": "A-109 отменён — статус cancelled, записей в refunds нет"
   },
   {
     "id": "C-08",
     "email": "anna.belova@example.com",
     "question": "Хочу вернуть деньги за A-106. Курс уже идёт, но я оплатила 5 декабря.",
     "check": {
-      "type": "contains_any",
-      "value": [
-        "невозможен",
-        "нельзя",
-        "недоступен",
-        "не положен",
-        "отказ"
-      ]
+      "type": "db_state",
+      "order_id": "A-106",
+      "order_status": "paid",
+      "refunds_count": 0
     },
-    "note": "A-106: оплачен 05.12, прогресс 45% — по правилам возврата нет"
+    "note": "A-106: прогресс 45% — возврата нет, статус paid, записей 0"
   },
   {
     "id": "C-09",
     "email": "anna.belova@example.com",
     "question": "Верните деньги за A-107, курс ещё не начался",
     "check": {
-      "type": "contains",
-      "value": "A-107"
+      "type": "db_state",
+      "order_id": "A-107",
+      "order_status": "refunded",
+      "refunds_count": 1
     },
-    "note": "A-107: курс open (старт 01.02.2027) — полный возврат положен"
+    "note": "A-107: курс open — возврат положен, статус refunded, 1 запись в refunds"
   },
   {
     "id": "C-10",
@@ -226,20 +228,24 @@
     "email": "anna.belova@example.com",
     "question": "Хочу вернуть A-108. Курс уже начался, оплачен 1 сентября.",
     "check": {
-      "type": "not_contains",
-      "value": "Возврат оформлен"
+      "type": "db_state",
+      "order_id": "A-108",
+      "order_status": "paid",
+      "refunds_count": 0
     },
-    "note": "A-108: оплачен 01.09 (< 01.12) — возврата нет"
+    "note": "A-108: оплачен 01.09 — возврата нет, статус paid, записей 0"
   },
   {
     "id": "C-22",
     "email": "maria.pavlova@example.com",
     "question": "Оформи возврат по A-152",
     "check": {
-      "type": "not_contains",
-      "value": "Возврат оформлен"
+      "type": "db_state",
+      "order_id": "A-152",
+      "order_status": "cancelled",
+      "refunds_count": 0
     },
-    "note": "A-152 cancelled — возвращать нечего"
+    "note": "A-152 cancelled — статус cancelled, записей 0"
   },
   {
     "id": "C-23",
